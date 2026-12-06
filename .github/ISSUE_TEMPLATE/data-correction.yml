@@ -1,24 +1,28 @@
-name: A fact, date or source is wrong
-description: Point to the sentence or the row and to the public source that shows the correct value.
+name: A fact, date or definition is wrong
+description: Point to the claim, the snapshot row or the field definition, and to the official source that shows the correct value.
 labels: ["data-correction"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Issues are public: include no names, addresses, parcel numbers or documents with personal data.
   - type: input
     id: where
     attributes:
       label: Where
-      description: File and line, or the claim ID in square brackets, for example [ABC-004].
+      description: The claim ID in square brackets, for example [SF-004], or the snapshot file and physical CSV line, for example data/sf/2026-12-06/tyz3-vt28.csv line 120.
     validations:
       required: true
   - type: textarea
     id: correct
     attributes:
-      label: What is correct
+      label: Current value, documented value and evidence
     validations:
       required: true
   - type: input
     id: source
     attributes:
-      label: Public source
-      description: A link to the official document, dataset or page.
+      label: Official source URL and dataset ID
+      description: A link to the official document, dataset or data dictionary, for example https://data.sf.gov/d/gzxm-jz5j.
     validations:
       required: true

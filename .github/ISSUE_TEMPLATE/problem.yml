@@ -6,7 +6,7 @@ body:
     id: command
     attributes:
       label: Command you ran
-      placeholder: example-project --scenario regular
+      placeholder: permit-clock check data/sf/2026-12-06/tyz3-vt28-normalized.csv
     validations:
       required: true
   - type: textarea
