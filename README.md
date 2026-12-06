@@ -8,6 +8,8 @@ Independent open-source project. Not affiliated with or endorsed by the City and
 
 Status: `alpha` · Apache 2.0 · Python 3.11–3.13 · Standard library at runtime · Public DataSF data, snapshot of December 6, 2026
 
+**In your browser, no install:** [the monthly tables for San Francisco](https://philipp-gandolfi.github.io/permit-clock/).
+
 ## Try it in five minutes
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/permit-clock?quickstart=1)
@@ -28,7 +30,7 @@ permit-clock measure data/sf/2026-12-06/tyz3-vt28-normalized.csv --days source-b
 python scripts/build_reports.py --check
 ```
 
-Open [the monthly tables](docs/index.html) locally to read the results without installing Python.
+Read the results without installing Python: [the monthly tables online](https://philipp-gandolfi.github.io/permit-clock/), or [docs/index.html](docs/index.html) opened locally.
 
 ## What you will see
 
