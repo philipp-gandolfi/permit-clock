@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/philipp-gandolfi/permit-clock/contract/published-metric.schema.json",
+  "title": "permit-clock published figure",
+  "description": "One row of a published-figures table. Every column is present; an empty string means the source does not say. Cross-field rules (statistic and day basis by kind, dates, duplicates, side-by-side and republication checks) are enforced by permit-clock metrics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "metric_id",
+    "publisher",
+    "jurisdiction",
+    "area",
+    "measure",
+    "label",
+    "kind",
+    "statistic",
+    "day_basis",
+    "start_event",
+    "end_event",
+    "clock_part",
+    "scope",
+    "unit",
+    "value",
+    "as_of",
+    "retrieved",
+    "reported_by",
+    "comparison",
+    "source_url",
+    "note"
+  ],
+  "properties": {
+    "metric_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "description": "Unique token for the figure within the table"
+    },
+    "publisher": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "description": "Who displays the figure, for example ca-state or la-county-public-works"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "description": "Whose permits the figure describes"
+    },
+    "area": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "description": "all, or the part of the jurisdiction the figure covers, for example eaton"
+    },
+    "measure": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$",
+      "description": "What is measured, for example days_to_permit or permits_issued"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The label exactly as published"
+    },
+    "kind": {
+      "enum": [
+        "duration",
+        "count"
+      ],
+      "description": "duration or count"
+    },
+    "statistic": {
+      "enum": [
+        "",
+        "mean",
+        "median",
+        "count"
+      ],
+      "description": "mean or median for a duration, count for a count; empty when the source does not say"
+    },
+    "day_basis": {
+      "enum": [
+        "",
+        "calendar",
+        "business"
+      ],
+      "description": "calendar or business for a duration; empty when the source does not say"
+    },
+    "start_event": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "Event that starts the clock, as the source defines it; empty when unstated"
+    },
+    "end_event": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "Event that stops the clock, as the source defines it; empty when unstated"
+    },
+    "clock_part": {
+      "enum": [
+        "",
+        "total",
+        "agency_review",
+        "with_applicant"
+      ],
+      "description": "total, agency_review or with_applicant for a duration"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "Which permits the figure covers, for example new_residential; empty when unstated"
+    },
+    "unit": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "What one counted item is, for example parcel, permit, application or address"
+    },
+    "value": {
+      "type": "string",
+      "pattern": "^[0-9]{1,9}(\\.[0-9]{1,6})?$",
+      "description": "The number as published, without separators"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+      "description": "Date the publisher gives for the figure; empty when none is shown"
+    },
+    "retrieved": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "Date the figure was read from source_url"
+    },
+    "reported_by": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "Publisher the source names as the origin of a republished figure"
+    },
+    "comparison": {
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9._-]{0,79})?$",
+      "description": "Token shared by figures that one page shows side by side"
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "https address where the figure was read"
+    },
+    "note": {
+      "type": "string",
+      "description": "What else the source says about the figure, in a sentence"
+    }
+  }
+}

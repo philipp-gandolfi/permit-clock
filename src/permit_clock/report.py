@@ -2,6 +2,12 @@
 
 from .check import RULES, Checked
 from .measure import Summary
+from .metrics import CheckedMetrics
+
+# Rules whose detail text explains the finding better than the title.
+DETAILED = frozenset(
+    {"PC-100", "PC-101", "PC-108", "PC-109", "PC-110", "PC-111", "PC-112", "PC-113"}
+)
 
 
 def number(value: float | None) -> str:
@@ -164,3 +170,96 @@ def measure_report(checked: Checked, summaries: list[Summary]) -> str:
 
 def contract_report() -> str:
     return "\n".join(f"{code} {rule.severity} {rule.title}" for code, rule in RULES.items()) + "\n"
+
+
+def _whole(value: float) -> str:
+    return f"{value:,.0f}" if value == int(value) else f"{value:,.2f}"
+
+
+def _heading(measure: str) -> str:
+    return measure.replace("_", " ").capitalize()
+
+
+def metrics_report(checked: CheckedMetrics) -> str:
+    """Published figures side by side, one table per measure, with their findings."""
+    table = checked.table
+    lines = [
+        "# Published figures side by side",
+        "",
+        f"File `{table.name}`, compiled {table.as_of}. "
+        f"Figures {len(table.rows):,}, error rows {len(checked.error_lines):,}.",
+        "",
+        "Each row repeats a figure as a dashboard or release publishes it, with what the "
+        "figure states about itself. A blank cell means the source does not say. The last "
+        "column lists the rules that apply to the row; the tables at the end explain them.",
+        "",
+    ]
+    if table.synthetic:
+        lines.insert(2, "SYNTHETIC")
+    order: dict[str, int] = {}
+    for metric in checked.metrics:
+        order.setdefault(metric.measure, len(order) + (0 if metric.kind == "duration" else 1000))
+    for measure in sorted(order, key=order.__getitem__):
+        rows = [m for m in checked.metrics if m.measure == measure]
+        durations = rows[0].kind == "duration"
+        lines += [f"## {_heading(measure)}", ""]
+        if durations:
+            lines += [
+                "| Publisher | Jurisdiction | Area | Label as published | Value | Statistic | "
+                "Days | From | To | Covers | As of | Line | Rules |",
+                "|---|---|---|---|---:|---|---|---|---|---|---|---:|---|",
+            ]
+        else:
+            lines += [
+                "| Publisher | Jurisdiction | Area | Label as published | Value | One item is | "
+                "Covers | As of | Line | Rules |",
+                "|---|---|---|---|---:|---|---|---|---:|---|",
+            ]
+        for m in rows:
+            stamp = m.as_of.isoformat() if m.as_of else ""
+            rules = ", ".join(checked.codes(m.line))
+            head = [m.publisher, m.jurisdiction, m.area, _cell(m.label), _whole(m.value)]
+            if durations:
+                cells = head + [
+                    m.statistic,
+                    m.day_basis,
+                    m.start_event,
+                    m.end_event,
+                    m.scope,
+                    stamp,
+                    str(m.line),
+                    rules,
+                ]
+            else:
+                cells = head + [m.unit, m.scope, stamp, str(m.line), rules]
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
+    by_rule: dict[str, list[int]] = {}
+    for item in checked.issues:
+        by_rule.setdefault(item.code, []).append(item.line)
+    lines += ["## Rules that apply", ""]
+    if not by_rule:
+        lines += ["No findings.", ""]
+    else:
+        lines += ["| Rule | Severity | Rows | Title |", "|---|---|---:|---|"]
+        for code in sorted(by_rule):
+            rule, rows_hit = RULES[code], len(set(by_rule[code]))
+            lines.append(f"| `{code}` | {rule.severity} | {rows_hit} | {rule.title} |")
+        lines.append("")
+    detailed = [i for i in checked.issues if i.code in DETAILED]
+    if detailed:
+        lines += [
+            "## Details",
+            "",
+            "| Line | Rule | Field | Detail |",
+            "|---:|---|---|---|",
+        ]
+        lines += [f"| {i.line} | `{i.code}` | `{i.field}` | {_cell(i.detail)} |" for i in detailed]
+        lines.append("")
+    lines += [
+        "A republished figure can differ from its source because the two were read on "
+        "different days or define the figure differently. The rules name the difference; "
+        "they do not say which figure is right.",
+        "",
+    ]
+    return "\n".join(lines)

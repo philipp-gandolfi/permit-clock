@@ -110,7 +110,8 @@ rules:
   PC-009:
     severity: error
     title: A published business-day duration is negative
-reserved_rules: PC-100 and above for CL03
+published_figure_rules: PC-100 to PC-113, see published-metrics.contract.yaml
+reserved_rules: PC-200 and above for the next jurisdiction profile
 limits:
 - A completeness letter can request more information. It does not establish complete_date.
 - completed_date in tyz3-vt28 records work completion and inspection. It does not

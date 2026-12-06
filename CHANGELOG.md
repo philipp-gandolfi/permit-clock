@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Los Angeles, after the January 2025 fires.
+
+- `permit-clock metrics`: a contract for published figures (YAML and a JSON Schema for single rows) and the checks `PC-100` to `PC-113`. They name what a figure leaves unstated (day basis, mean or median, start and end events, which permits, what one item is, as-of date), where figures shown side by side are not alike, and where a republished figure differs from its source.
+- 62 figures from the dashboards of the state, Los Angeles County, the City of Los Angeles, Malibu and Pasadena and from a governor's release, read Dec. 6, 2026, with their side-by-side report; aggregates only.
+- Shared definitions for rebuild permit figures, offered to the five dashboard teams, and the case study "Same fire, four clocks" with its claims ledger.
+- Rules from `PC-200` on are reserved for the next jurisdiction profile.
+
 ## 0.1.0
 
 First version, San Francisco.

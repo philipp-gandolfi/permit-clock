@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
-keywords = ["permits", "open data", "san francisco", "shot clock", "data contract"]
+keywords = ["permits", "open data", "san francisco", "los angeles", "wildfire rebuild", "shot clock", "data contract"]
 classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",

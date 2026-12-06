@@ -13,7 +13,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from permit_clock.check import Checked, check  # noqa: E402
 from permit_clock.contract import InputError, read_export  # noqa: E402
 from permit_clock.measure import Summary, summarize  # noqa: E402
-from permit_clock.report import check_report, measure_report, number  # noqa: E402
+from permit_clock.metrics import check_metrics, read_metrics  # noqa: E402
+from permit_clock.report import (  # noqa: E402
+    check_report,
+    measure_report,
+    metrics_report,
+    number,
+)
 
 
 def pooled(checked: Checked) -> Checked:
@@ -208,6 +214,17 @@ def build(root: Path, snapshot: Path) -> dict[Path, str]:
     manifest = json.loads((snapshot / "manifest.json").read_text())
     quality[2] += f" Source datasets {len(manifest['datasets'])}."
     outputs[root / "reports" / "coverage.md"] = "\n".join(quality)
+    outputs.update(la_rebuild(root))
+    return outputs
+
+
+def la_rebuild(root: Path) -> dict[Path, str]:
+    """Side-by-side reports of the published figures for the 2025 Los Angeles fires."""
+    outputs: dict[Path, str] = {}
+    for table in sorted((root / "data/la-rebuild").glob("published-metrics-*.csv")):
+        name = table.stem.replace("published-metrics", "la-rebuild-published-figures")
+        checked = check_metrics(read_metrics(table))
+        outputs[root / "reports" / f"{name}.md"] = metrics_report(checked)
     return outputs
 
 

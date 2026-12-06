@@ -101,6 +101,11 @@ def iso_date(value: str) -> date:
 
 
 def _read_csv(stream: TextIO, name: str) -> Export:
+    return _read_table(stream, name, FIELDS)
+
+
+def _read_table(stream: TextIO, name: str, fields: tuple[str, ...]) -> Export:
+    """Read a preamble with '# as_of:', a header with each field once, and raw rows."""
     as_of = None
     synthetic = False
     preamble_lines = 0
@@ -131,7 +136,7 @@ def _read_csv(stream: TextIO, name: str) -> Export:
     rows = []
     try:
         header = next(reader, [])
-        if len(header) != len(FIELDS) or set(header) != set(FIELDS):
+        if len(header) != len(fields) or set(header) != set(fields):
             raise InputError(f"{name}:{line}: header must contain each contract field once")
         while True:
             line = preamble_lines + reader.line_num + 1
