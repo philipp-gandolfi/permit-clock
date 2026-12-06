@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "permit-clock"
-version = "0.1.0"
+version = "0.2.0"
 description = "Checks the dates behind a city's permit data line by line and measures each stretch from application to issuance."
 readme = "README.md"
 requires-python = ">=3.11"
