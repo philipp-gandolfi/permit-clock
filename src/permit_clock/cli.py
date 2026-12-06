@@ -7,7 +7,8 @@ from pathlib import Path
 from .check import check
 from .contract import InputError, iso_date, read_export
 from .measure import summarize
-from .report import check_report, contract_report, measure_report
+from .metrics import check_metrics, read_metrics
+from .report import check_report, contract_report, measure_report, metrics_report
 
 
 def same_file(first: Path, second: Path) -> bool:
@@ -33,6 +34,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="permit-clock")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("contract")
+    figures = commands.add_parser(
+        "metrics", help="check published figures and show them side by side"
+    )
+    figures.add_argument("file", type=Path)
+    figures.add_argument("--report", type=Path)
     for name in ("check", "measure"):
         command = commands.add_parser(name)
         command.add_argument("file", type=Path)
@@ -54,6 +60,14 @@ def main(argv: list[str] | None = None) -> int:
             print(contract_report(), end="")
             return 0
         guard_report(args.report, [args.file, getattr(args, "holidays", None)])
+        if args.command == "metrics":
+            figures_checked = check_metrics(read_metrics(args.file))
+            output = metrics_report(figures_checked)
+            if args.report:
+                args.report.write_text(output, encoding="utf-8")
+            else:
+                print(output, end="")
+            return 1 if figures_checked.error_lines else 0
         checked = check(read_export(args.file))
         if args.command == "check":
             output = check_report(checked, all_lines=args.all_lines)

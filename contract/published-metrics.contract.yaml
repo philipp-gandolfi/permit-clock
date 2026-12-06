@@ -1,0 +1,127 @@
+name: permit-clock published figures
+version: 0.2.0
+runtime: Python 3.11-3.13, standard library
+grain: One figure as a dashboard or release publishes it
+metadata:
+  as_of: Required ISO date in a # as_of preamble line, the day the table was compiled; no row is retrieved later
+  SYNTHETIC: Required preamble for fabricated fixtures
+fields:
+  metric_id:
+    required: true
+    description: Unique token for the figure within the table
+  publisher:
+    required: true
+    description: Who displays the figure, for example ca-state or la-county-public-works
+  jurisdiction:
+    required: true
+    description: Whose permits the figure describes
+  area:
+    required: true
+    description: all, or the part of the jurisdiction the figure covers, for example eaton
+  measure:
+    required: true
+    description: What is measured, for example days_to_permit or permits_issued
+  label:
+    required: true
+    description: The label exactly as published
+  kind:
+    required: true
+    description: duration or count
+  statistic:
+    required: false
+    description: mean or median for a duration, count for a count; empty when the source does not say
+  day_basis:
+    required: false
+    description: calendar or business for a duration; empty when the source does not say
+  start_event:
+    required: false
+    description: Event that starts the clock, as the source defines it; empty when unstated
+  end_event:
+    required: false
+    description: Event that stops the clock, as the source defines it; empty when unstated
+  clock_part:
+    required: false
+    description: total, agency_review or with_applicant for a duration
+  scope:
+    required: false
+    description: Which permits the figure covers, for example new_residential; empty when unstated
+  unit:
+    required: false
+    description: What one counted item is, for example parcel, permit, application or address
+  value:
+    required: true
+    description: The number as published, without separators
+  as_of:
+    required: false
+    description: Date the publisher gives for the figure; empty when none is shown
+  retrieved:
+    required: true
+    description: Date the figure was read from source_url
+  reported_by:
+    required: false
+    description: Publisher the source names as the origin of a republished figure
+  comparison:
+    required: false
+    description: Token shared by figures that one page shows side by side
+  source_url:
+    required: true
+    description: https address where the figure was read
+  note:
+    required: false
+    description: What else the source says about the figure, in a sentence
+values:
+  kind: [duration, count]
+  statistic: {duration: [mean, median], count: [count]}
+  day_basis: [calendar, business]
+  clock_part: [total, agency_review, with_applicant]
+  tokens: lowercase letters, digits, dot, underscore and hyphen, at most 80 characters
+side_by_side: Figures with the same comparison token and measure, as one page shows them
+republished: A figure with reported_by is compared with the figures of that publisher for the same jurisdiction, area and measure; a stated scope must match
+rules:
+  PC-100:
+    severity: error
+    title: A figure is missing a required value or a value cannot be read
+  PC-101:
+    severity: error
+    title: A figure ID appears more than once
+  PC-102:
+    severity: warning
+    title: A duration does not state its day basis
+  PC-103:
+    severity: warning
+    title: A duration does not state whether it is a mean or a median
+  PC-104:
+    severity: warning
+    title: A duration does not state its start and end events
+  PC-105:
+    severity: warning
+    title: A figure does not state which permits it covers
+  PC-106:
+    severity: warning
+    title: A figure does not state its as-of date
+  PC-107:
+    severity: info
+    title: A count does not state what one counted item is
+  PC-108:
+    severity: warning
+    title: Figures shown side by side mix means and medians
+  PC-109:
+    severity: warning
+    title: Figures shown side by side mix calendar and business days
+  PC-110:
+    severity: warning
+    title: Figures shown side by side cover different permits
+  PC-111:
+    severity: warning
+    title: A republished figure uses a different day basis or unit than its source
+  PC-112:
+    severity: info
+    title: A republished figure differs in value or date from its source
+  PC-113:
+    severity: info
+    title: A republished figure does not appear on the source it names
+limits:
+- The table records what a page displays on the day it was read. It does not recompute a figure.
+- A blank cell means the source does not say. permit-clock does not fill it from other pages.
+- A difference between a republished figure and its source names the difference. It does not say which figure is right.
+- Only aggregates. No addresses, parcel numbers or names.

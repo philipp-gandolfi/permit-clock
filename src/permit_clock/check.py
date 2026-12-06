@@ -38,6 +38,23 @@ RULES = {
     "PC-007": Rule("info", "Permit type is unknown"),
     "PC-008": Rule("warning", "The source flags this observation for exclusion"),
     "PC-009": Rule("error", "A published business-day duration is negative"),
+    # Published figures (metrics.py): what a dashboard number states about itself.
+    "PC-100": Rule("error", "A figure is missing a required value or a value cannot be read"),
+    "PC-101": Rule("error", "A figure ID appears more than once"),
+    "PC-102": Rule("warning", "A duration does not state its day basis"),
+    "PC-103": Rule("warning", "A duration does not state whether it is a mean or a median"),
+    "PC-104": Rule("warning", "A duration does not state its start and end events"),
+    "PC-105": Rule("warning", "A figure does not state which permits it covers"),
+    "PC-106": Rule("warning", "A figure does not state its as-of date"),
+    "PC-107": Rule("info", "A count does not state what one counted item is"),
+    "PC-108": Rule("warning", "Figures shown side by side mix means and medians"),
+    "PC-109": Rule("warning", "Figures shown side by side mix calendar and business days"),
+    "PC-110": Rule("warning", "Figures shown side by side cover different permits"),
+    "PC-111": Rule(
+        "warning", "A republished figure uses a different day basis or unit than its source"
+    ),
+    "PC-112": Rule("info", "A republished figure differs in value or date from its source"),
+    "PC-113": Rule("info", "A republished figure does not appear on the source it names"),
 }
 
 

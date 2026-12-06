@@ -72,7 +72,43 @@ See [the contract](contract/permit-clock.contract.yaml), [single-row JSON Schema
 | `PC-008` | warning | The source flags this observation for exclusion |
 | `PC-009` | error | A published business-day duration is negative |
 
-Rules from `PC-100` onward are reserved for the next jurisdiction profile. A test keeps these titles identical in code, contract and this table. CSV input uses strict parsing and preserves physical starting lines. [SF-008]
+Rules `PC-100` to `PC-113` check published figures (see the Los Angeles section below); rules from `PC-200` onward are reserved for the next jurisdiction profile. A test keeps all titles identical in code, contract and these tables. CSV input uses strict parsing and preserves physical starting lines. [SF-008]
+
+## Los Angeles: same fire, four clocks
+
+Families who lost homes in the January 2025 fires apply to Los Angeles County, the City of Los Angeles, Malibu or Pasadena for the permit to rebuild. Each publishes its own figures, and the state shows them side by side. They use different day bases, starting events, counting units and dates. [LAF-002] [LAF-003] [LAF-005]
+
+Independent open-source project. Not affiliated with or endorsed by the State of California, the County of Los Angeles, the City of Los Angeles, the City of Malibu, the City of Pasadena or any of their departments.
+
+Record-level rebuild data with dates is not open for all four, so permit-clock records the published figures themselves: 62 figures read on Dec. 6, 2026, each with the statistic, day basis, start and end events, the permits it covers, what one counted item is, its date and its source. Only aggregates, no addresses, parcel numbers or names. [LAF-013] [LAF-014]
+
+```sh
+permit-clock metrics data/la-rebuild/published-metrics-2026-12-06.csv
+```
+
+- [Side-by-side report](reports/la-rebuild-published-figures-2026-12-06.md): every figure, one table per measure, with the rules that apply.
+- [Shared definitions](docs/rebuild-metric-definitions.md): five things every figure can state, offered to the five dashboard teams.
+- [Case study: Same fire, four clocks](case-studies/la-fire-rebuild-2025/README.md) and its [claims ledger](case-studies/la-fire-rebuild-2025/claims-ledger.md).
+- [Published-figures contract](contract/published-metrics.contract.yaml) and [single-row JSON Schema](contract/published-metric.schema.json); the vocabulary is in the [Los Angeles profile](src/permit_clock/profiles/la_rebuild.py).
+
+| Rule | Severity | What metrics reports |
+|---|---|---|
+| `PC-100` | error | A figure is missing a required value or a value cannot be read |
+| `PC-101` | error | A figure ID appears more than once |
+| `PC-102` | warning | A duration does not state its day basis |
+| `PC-103` | warning | A duration does not state whether it is a mean or a median |
+| `PC-104` | warning | A duration does not state its start and end events |
+| `PC-105` | warning | A figure does not state which permits it covers |
+| `PC-106` | warning | A figure does not state its as-of date |
+| `PC-107` | info | A count does not state what one counted item is |
+| `PC-108` | warning | Figures shown side by side mix means and medians |
+| `PC-109` | warning | Figures shown side by side mix calendar and business days |
+| `PC-110` | warning | Figures shown side by side cover different permits |
+| `PC-111` | warning | A republished figure uses a different day basis or unit than its source |
+| `PC-112` | info | A republished figure differs in value or date from its source |
+| `PC-113` | info | A republished figure does not appear on the source it names |
+
+Figures shown side by side share a `comparison` token. A republished figure names its source in `reported_by` and is compared with that publisher's figures for the same jurisdiction, area and measure. A difference names what differs; it does not say which figure is right.
 
 ## Commands
 
@@ -82,6 +118,7 @@ Rules from `PC-100` onward are reserved for the next jurisdiction profile. A tes
 | permit-clock measure FILE | Calendar-day measures with endpoints and coverage |
 | permit-clock measure FILE --days source-business | Publisher's business-day field, with unsupported stretches left blank |
 | permit-clock measure FILE --days weekdays --holidays FILE | Separate weekday diagnostic, one holiday ISO date per line |
+| permit-clock metrics FILE | Published figures side by side with rules PC-100 to PC-113, --report PATH writes Markdown |
 | permit-clock contract | Numbered rules and severities |
 | python scripts/fetch_sf.py --as-of YYYY-MM-DD | New dated allowlisted snapshot, existing directory protected |
 | python scripts/build_reports.py --snapshot PATH | Rebuild reports and static monthly tables |
@@ -99,6 +136,7 @@ Exit status is 0 without validation errors, 1 with errors and 2 for unreadable i
 - API pagination checks row counts before and after extraction. Live edits can occur while row counts remain unchanged. The snapshot records selection queries and source update times. December 2026 is partial. [SF-008]
 - The two-business-day portal median and the OTC one-calendar-day median have different source populations. A share within those thresholds supplies context. The package does not turn a median target into a requirement for every permit. [SF-001] [SF-002]
 - This package supplies process measurements. The [source review](docs/source-review.md) records unresolved source and contract questions. Legal interpretation requires the original text. [SF-011]
+- Los Angeles figures are transcribed from dashboards and a release as displayed on Dec. 6, 2026; they change daily, and most show no date. permit-clock does not recompute them, and blank cells mean the source does not say. [LAF-002] [LAF-013]
 
 ## License and citation
 

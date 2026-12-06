@@ -6,7 +6,8 @@ Thank you for taking a look.
 - **Corrections:** give the official source URL, the dataset ID, the snapshot and the physical CSV line, or the claim ID in square brackets.
 - **Changes:** open a pull request against `main`. Every change goes through a pull request, the required checks and a review by the owner.
 - **Data:** only public or synthetic data. Synthetic records are marked SYNTHETIC. Never post names, addresses, parcel IDs or documents with personal data.
-- **New jurisdictions:** a new city adds a source adapter in `src/permit_clock/profiles/` and keeps the observation contract portable. Rules from `PC-100` on are reserved for the next jurisdiction profile.
+- **New jurisdictions:** a new city adds a source adapter in `src/permit_clock/profiles/` and keeps the observation contract portable. Rules `PC-100` to `PC-113` check published figures; rules from `PC-200` on are reserved for the next jurisdiction profile.
+- **Published figures:** copy a figure exactly as the page shows it, leave blank what the page does not say, and give the date you read it. Only aggregates; no addresses, parcel numbers or names.
 - **AI assistance:** say in the pull request which model built the change and which one reviewed it. Acceptance is the same for everyone: the tests.
 
 ## Run the checks

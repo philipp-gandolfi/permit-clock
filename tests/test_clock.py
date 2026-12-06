@@ -211,7 +211,10 @@ def test_completeness_is_a_letter_and_work_completion_is_separate() -> None:
 
 
 def test_rule_titles_match_readme_and_contract() -> None:
-    contract_text = (ROOT / "contract/permit-clock.contract.yaml").read_text()
+    contract_text = "".join(
+        (ROOT / "contract" / name).read_text()
+        for name in ("permit-clock.contract.yaml", "published-metrics.contract.yaml")
+    )
     readme = (ROOT / "README.md").read_text()
     for code, rule in RULES.items():
         assert f"| `{code}` | {rule.severity} | {rule.title} |" in readme
