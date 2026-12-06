@@ -10,11 +10,11 @@ Snapshot Dec. 6, 2026. The Planning data team is invited to correct these field 
 | First comments | 5bat-azvb start_date → finish_date, First Review | Start month, department station review | 75% within 30 calendar days |
 | Revision response | 5bat-azvb start_date → finish_date, Recheck | Start month, station and round | 75% within 14 calendar days |
 | Portal total | tyz3-vt28 submitted_date → permit_issued_date | Issuance month, permit, by type | Median 2 source-business days, type applicability for review |
-| Planning review | d4jk-jw33 start_event_date → end_event_date | Project stage, start month, event | Corresponding 21/30/14-day thresholds, separate population |
+| Planning review | d4jk-jw33 start_event_date → end_event_date | Project-event grain; review stages use the start month, accepted-to-approved uses the approval (end) month | Corresponding 21/30/14-day thresholds, separate population |
 
 All metrics report n, median, p75, p90 and share within an applicable threshold. Percentiles interpolate at (n - 1) × p. Every row counts errors, source flags and missing endpoints. Duration shares cover completed eligible observations. Source SLA flags can include overdue open reviews. OTC and portal shares provide context for their median goals.
 
-Completeness letters can describe incomplete submissions. Portal completed_date concerns completed work and inspection. Neither establishes application completeness. A station's revision review measures city work after resubmission.
+Completeness letters can describe incomplete submissions. Portal completed_date concerns completed work and inspection. Neither establishes application completeness. DataSF does not publish a separate paid timestamp for the legacy issuance observations, so `PC-006` marks a gap in the input, not a payment that did not happen. A station's revision review measures city work after resubmission.
 
 The portable spans use the following endpoints.
 

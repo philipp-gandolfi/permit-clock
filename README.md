@@ -67,7 +67,7 @@ See [the contract](contract/permit-clock.contract.yaml), [single-row JSON Schema
 | `PC-003` | error | A record key appears more than once |
 | `PC-004` | error | An event date is after the extraction cutoff |
 | `PC-005` | error | Payment precedes the fee due event |
-| `PC-006` | warning | Issued without a payment date where payment is required |
+| `PC-006` | warning | The input lacks a separate payment date for an issued observation |
 | `PC-007` | info | Permit type is unknown |
 | `PC-008` | warning | The source flags this observation for exclusion |
 | `PC-009` | error | A published business-day duration is negative |

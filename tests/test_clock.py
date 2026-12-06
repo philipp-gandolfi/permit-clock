@@ -254,3 +254,39 @@ def test_clean_file_reports_no_findings() -> None:
     from permit_clock.report import check_report
 
     assert "No findings." in check_report(check(export(row())))
+
+
+@pytest.mark.parametrize("command", ["check", "measure"])
+@pytest.mark.parametrize("alias", ["same", "relative", "symlink", "hardlink"])
+def test_a_report_never_overwrites_its_input(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, command: str, alias: str
+) -> None:
+    import os
+
+    path = tmp_path / "SYNTHETIC.csv"
+    path.write_text(text_file([row()]))
+    before = path.read_bytes()
+    if alias == "same":
+        target = path
+    elif alias == "relative":
+        monkeypatch.chdir(tmp_path)
+        target = Path(".") / "SYNTHETIC.csv"
+    elif alias == "symlink":
+        target = tmp_path / "link.md"
+        target.symlink_to(path)
+    else:
+        target = tmp_path / "hard.md"
+        os.link(path, target)
+    assert main([command, str(path), "--report", str(target)]) == 2
+    assert path.read_bytes() == before
+
+
+def test_a_report_never_overwrites_the_holiday_file(tmp_path: Path) -> None:
+    path = tmp_path / "SYNTHETIC.csv"
+    path.write_text(text_file([row()]))
+    holidays = tmp_path / "holidays.txt"
+    holidays.write_text("2026-01-05\n")
+    args = ["measure", str(path), "--days", "weekdays", "--holidays", str(holidays)]
+    assert main([*args, "--report", str(holidays)]) == 2
+    assert holidays.read_text() == "2026-01-05\n"
+    assert main([*args, "--report", str(tmp_path / "out.md")]) == 0

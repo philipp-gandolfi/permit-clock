@@ -100,7 +100,7 @@ rules:
     title: Payment precedes the fee due event
   PC-006:
     severity: warning
-    title: Issued without a payment date where payment is required
+    title: The input lacks a separate payment date for an issued observation
   PC-007:
     severity: info
     title: Permit type is unknown

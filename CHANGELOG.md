@@ -9,3 +9,5 @@ First version, San Francisco.
 - Monthly measures by stretch with endpoints, day basis, counts, exclusions, median, 75th and 90th percentiles and the share within a documented threshold.
 - Static monthly tables in `docs/index.html`, a source register, a comparison with the official March 2026 dashboard edition and a case study with a claims ledger.
 - Check reports list repeated findings once with their count; `permit-clock check --all-lines` lists every line.
+- A report destination that names an input file, directly, through a symlink or through a hard link, is refused with exit status 2; the input stays unchanged.
+- `PC-006` says what it is: the input lacks a separate payment date. It is not evidence of nonpayment.

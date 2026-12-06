@@ -10,6 +10,25 @@ from .measure import summarize
 from .report import check_report, contract_report, measure_report
 
 
+def same_file(first: Path, second: Path) -> bool:
+    """True when two paths name one file: the same path, a symlink or a hard link."""
+    try:
+        if first.resolve() == second.resolve():
+            return True
+        return first.exists() and second.exists() and first.samefile(second)
+    except OSError:
+        return False
+
+
+def guard_report(report: Path | None, inputs: list[Path | None]) -> None:
+    """Refuse a report destination that would overwrite an input."""
+    if report is None:
+        return
+    for source in inputs:
+        if source is not None and same_file(report, source):
+            raise InputError(f"report destination must differ from every input: {report}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="permit-clock")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -34,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "contract":
             print(contract_report(), end="")
             return 0
+        guard_report(args.report, [args.file, getattr(args, "holidays", None)])
         checked = check(read_export(args.file))
         if args.command == "check":
             output = check_report(checked, all_lines=args.all_lines)
