@@ -14,9 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  tests:
-    # The job names "Python 3.11" to "Python 3.13" are the required checks
-    # in .github/rulesets/protect-main.json. Rename both together.
+  python:
+    # The job names "Python 3.11" to "Python 3.13" and "Claims ledger" are the
+    # required checks in .github/rulesets/protect-main.json. Rename both together.
     name: Python ${{ matrix.python }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -37,7 +37,26 @@ jobs:
         run: ruff check . && ruff format --check .
       - name: mypy (strict)
         run: mypy
-      - name: Tests
+      - name: Test suite
         run: pytest -q
-      - name: The demo command runs
-        run: example-project
+      - name: The contract command runs
+        run: permit-clock contract
+      - name: The README example runs on the snapshot
+        run: |
+          permit-clock check data/sf/2026-12-06/tyz3-vt28-normalized.csv --report check-report.md
+          permit-clock measure data/sf/2026-12-06/tyz3-vt28-normalized.csv --days source-business --report measure-report.md
+      - name: Reports and tables match the snapshot
+        run: python scripts/build_reports.py --check
+
+  claims:
+    name: Claims ledger
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: philipp-gandolfi/claims-ledger-check@0ffe80b5f62d379288911dc1e909c0dde9c75c56 # v1.0.0
+        with:
+          ledger: case-studies/san-francisco-2026/claims-ledger.md
+          reports: "README.md case-studies/san-francisco-2026/README.md"

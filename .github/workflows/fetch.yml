@@ -1,0 +1,57 @@
+name: fetch public SF snapshot
+
+# Run by hand. Fetches the allowlisted columns of the five DataSF datasets,
+# rebuilds the reports and uploads everything as a workflow artifact for review.
+# Nothing is committed: a reviewed snapshot goes into data/sf/<date>/ through a
+# pull request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: Extraction date YYYY-MM-DD, run on this date
+        required: true
+      since:
+        description: Earliest cohort date YYYY-MM-DD
+        default: "2025-04-01"
+        required: true
+
+permissions:
+  contents: read # read the repository; nothing else
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    name: Fetch and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The optional DataSF app token is an environment secret, readable only by
+    # this job. Without it the fetch still works, with a lower rate limit.
+    environment: datasf
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Fetch allowlisted columns and build reports
+        env:
+          AS_OF: ${{ inputs.as_of }}
+          SINCE: ${{ inputs.since }}
+          SOCRATA_APP_TOKEN: ${{ secrets.SOCRATA_APP_TOKEN }}
+        run: |
+          python scripts/fetch_sf.py --as-of "$AS_OF" --since "$SINCE" --destination "fetched/$AS_OF"
+          python scripts/build_reports.py --snapshot "fetched/$AS_OF"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sf-permit-snapshot-${{ inputs.as_of }}
+          path: |
+            fetched/
+            reports/
+            docs/
+          if-no-files-found: error
+          retention-days: 30

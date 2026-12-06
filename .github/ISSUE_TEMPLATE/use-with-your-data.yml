@@ -1,5 +1,5 @@
 name: Use it with your data
-description: You run a team, an agency or a company and want to measure your own records. Tell us which fields you have, and we map them to the contract.
+description: You run a permit center, a planning or building department or a county agency and want to measure your own permit records. Tell us which fields you have, and we map them to the contract.
 labels: ["use-with-your-data"]
 body:
   - type: markdown
@@ -10,7 +10,7 @@ body:
     id: organization
     attributes:
       label: Kind of organization
-      placeholder: City finance department, county agency, nonprofit provider, freight forwarder
+      placeholder: City permit center, planning department, building department, county agency
   - type: textarea
     id: fields
     attributes:
@@ -22,7 +22,7 @@ body:
     id: question
     attributes:
       label: What you want to measure
-      description: For example the days from receipt to payment, or the share of records within a target.
+      description: For example the days from application to issuance, or the share of reviews within a target.
     validations:
       required: true
   - type: textarea

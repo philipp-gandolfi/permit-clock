@@ -1,0 +1,60 @@
+"""Command-line entry point. Exit 0 clean, 1 validation errors, 2 unreadable input."""
+
+import argparse
+import sys
+from pathlib import Path
+
+from .check import check
+from .contract import InputError, iso_date, read_export
+from .measure import summarize
+from .report import check_report, contract_report, measure_report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="permit-clock")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("contract")
+    for name in ("check", "measure"):
+        command = commands.add_parser(name)
+        command.add_argument("file", type=Path)
+        command.add_argument("--report", type=Path)
+        if name == "check":
+            command.add_argument(
+                "--all-lines",
+                action="store_true",
+                help="list every line of a repeated finding, not only the first ones",
+            )
+        if name == "measure":
+            command.add_argument(
+                "--days", choices=["calendar", "source-business", "weekdays"], default="calendar"
+            )
+            command.add_argument("--holidays", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "contract":
+            print(contract_report(), end="")
+            return 0
+        checked = check(read_export(args.file))
+        if args.command == "check":
+            output = check_report(checked, all_lines=args.all_lines)
+        else:
+            holidays = (
+                frozenset(
+                    iso_date(line.strip())
+                    for line in args.holidays.read_text().splitlines()
+                    if line.strip()
+                )
+                if args.holidays
+                else frozenset()
+            )
+            if holidays and args.days != "weekdays":
+                raise InputError("--holidays requires --days weekdays")
+            output = measure_report(checked, summarize(checked, args.days, holidays))
+        if args.report:
+            args.report.write_text(output, encoding="utf-8")
+        else:
+            print(output, end="")
+        return 1 if checked.error_lines else 0
+    except (OSError, ValueError) as exc:
+        print(f"permit-clock: {exc}", file=sys.stderr)
+        return 2

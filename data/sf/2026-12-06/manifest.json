@@ -1,0 +1,313 @@
+{
+  "as_of": "2026-12-06",
+  "since": "2025-04-01",
+  "datasets": [
+    {
+      "source_id": "gzxm-jz5j",
+      "rows": 35513,
+      "where": "issued_date >= '2025-04-01' AND issued_date < '2026-12-07'",
+      "selected_fields": [
+        "bpa_addenda",
+        "permit_type",
+        "otc_ih",
+        "filed_date",
+        "issued_date",
+        "business_days",
+        "data_as_of"
+      ],
+      "columns": {
+        "bpa_addenda": {
+          "type": "text",
+          "description": "BPA and Addenda numbers joined with a hyphen. "
+        },
+        "permit_type": {
+          "type": "number",
+          "description": "Type of permit (i.e. Permit Application Form number). Permit types 1 and 2 are new construction, permit type 3 is for complex alterations and repairs, permit types 4 and 7 are sign permits, permit type 5 is grading and shoring, permit type 6 is demolition, and permit type 8 are alterations and repairs that can be reviewed in 1 hour or less. "
+        },
+        "otc_ih": {
+          "type": "text",
+          "description": "Field to signify when a permit is processed over-the-counter (OTC) or in-house. OTC permits include permit types 4, 7, and 8 and in-house permits include permit types 1, 2, 3, 5, 6. "
+        },
+        "filed_date": {
+          "type": "calendar_date",
+          "description": "Date permit was filed in permit tracking system "
+        },
+        "issued_date": {
+          "type": "calendar_date",
+          "description": "Date permit was issued (i.e. permit fees paid) "
+        },
+        "business_days": {
+          "type": "number",
+          "description": "Business days between filed date and issued date. "
+        },
+        "data_as_of": {
+          "type": "calendar_date",
+          "description": "Timestamp when the record (row) was last updated in the source system "
+        }
+      },
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "license_id": "PDDL",
+      "source_url": "https://data.sf.gov/d/gzxm-jz5j",
+      "terms_url": "https://data.sf.gov/terms-of-use",
+      "metadata_url": "https://data.sf.gov/api/views/gzxm-jz5j.json",
+      "rows_updated_at": 1796478269,
+      "raw_sha256": "aa9ae9a19c8983229d1f4c94321d8bf2724a8e088b60a0ba8e7f3ede9553a379"
+    },
+    {
+      "source_id": "abh5-gwaq",
+      "rows": 3915,
+      "where": "start_date >= '2025-04-01' AND start_date < '2026-12-07'",
+      "selected_fields": [
+        "submission_id",
+        "review_result",
+        "start_date",
+        "end_date",
+        "end_date_source",
+        "sla_days",
+        "data_as_of"
+      ],
+      "columns": {
+        "submission_id": {
+          "type": "text",
+          "description": "Unique identifier for the building permit application submission in OnBase. "
+        },
+        "review_result": {
+          "type": "text",
+          "description": "Outcome of the completeness check (e.g., Complete, Incomplete, Monitoring, Rejected, etc.). \"Monitoring\" status indicates reviews that have been approved but are still being tracked internally for potential further action."
+        },
+        "start_date": {
+          "type": "calendar_date",
+          "description": "Date the application was submitted and completeness check began. "
+        },
+        "end_date": {
+          "type": "calendar_date",
+          "description": "Date the completeness check was completed. "
+        },
+        "end_date_source": {
+          "type": "text",
+          "description": "Indicates what data was used to determine END_DATE (e.g., letter sent date, result date). "
+        },
+        "sla_days": {
+          "type": "number",
+          "description": "Official performance target for public-facing reporting (equal to CAL_SLA_DAYS). "
+        },
+        "data_as_of": {
+          "type": "calendar_date",
+          "description": "Timestamp the data was updated in the source data system."
+        }
+      },
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "license_id": "PDDL",
+      "source_url": "https://data.sf.gov/d/abh5-gwaq",
+      "terms_url": "https://data.sf.gov/terms-of-use",
+      "metadata_url": "https://data.sf.gov/api/views/abh5-gwaq.json",
+      "rows_updated_at": 1796471478,
+      "raw_sha256": "2cc7238579014ceeb821bd54d58c9dd50228b2dacebc6c2423c2e9a41c9d8d2e"
+    },
+    {
+      "source_id": "d4jk-jw33",
+      "rows": 4697,
+      "where": "observation_window_date >= '2025-04-01' AND observation_window_date < '2026-12-07'",
+      "selected_fields": [
+        "b1_alt_id",
+        "project_stage",
+        "observation_window_type",
+        "observation_window_date",
+        "start_event_type",
+        "start_event_date",
+        "end_event_type",
+        "end_event_date",
+        "potential_error",
+        "data_as_of"
+      ],
+      "columns": {
+        "b1_alt_id": {
+          "type": "text",
+          "description": "Planning project ID "
+        },
+        "project_stage": {
+          "type": "text",
+          "description": "Planning review or project review stage, such as completeness check, resubmission review, accepted to approved,  first plan review"
+        },
+        "observation_window_type": {
+          "type": "text",
+          "description": "The date used for the observation window to calculate the metric (first_approval_date, first_submitted_date)"
+        },
+        "observation_window_date": {
+          "type": "calendar_date",
+          "description": "Date"
+        },
+        "start_event_type": {
+          "type": "text",
+          "description": "The trigger to start the event calculation (Completeness Check Start Date, accepted date, Plan Revision Received,  accepted_date)"
+        },
+        "start_event_date": {
+          "type": "calendar_date",
+          "description": "Date"
+        },
+        "end_event_type": {
+          "type": "text",
+          "description": "The trigger to end the event calculation"
+        },
+        "end_event_date": {
+          "type": "calendar_date",
+          "description": "Date"
+        },
+        "potential_error": {
+          "type": "text",
+          "description": "Flag for potential erroneous data"
+        },
+        "data_as_of": {
+          "type": "calendar_date",
+          "description": "Timestamp indicating the date the data is current up to in the source system"
+        }
+      },
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "license_id": "PDDL",
+      "source_url": "https://data.sf.gov/d/d4jk-jw33",
+      "terms_url": "https://data.sf.gov/terms-of-use",
+      "metadata_url": "https://data.sf.gov/api/views/d4jk-jw33.json",
+      "rows_updated_at": 1796484096,
+      "raw_sha256": "07312ae01024eb3476868659920da635c6169cfdfa0f0fb6268a6190ab22c024"
+    },
+    {
+      "source_id": "tyz3-vt28",
+      "rows": 15413,
+      "where": "submitted_date >= '2025-04-01' AND submitted_date < '2026-12-07'",
+      "selected_fields": [
+        "recordid",
+        "application_type",
+        "recordtype",
+        "status_detail",
+        "submitted_date",
+        "permit_issued_date",
+        "submit_to_issue_biz",
+        "data_as_of"
+      ],
+      "columns": {
+        "recordid": {
+          "type": "text",
+          "description": "Identifier that uniquely identifies this record for joining with related tables."
+        },
+        "application_type": {
+          "type": "text",
+          "description": ""
+        },
+        "recordtype": {
+          "type": "text",
+          "description": "Indicates what type of permit this record represents (e.g., \"Doors, siding, and windows permit\")"
+        },
+        "status_detail": {
+          "type": "text",
+          "description": "The record's current status, which is one of: Active - Not Issued, Active - Issued, Inactive, Stopped"
+        },
+        "submitted_date": {
+          "type": "calendar_date",
+          "description": "The date this record was submitted into the system."
+        },
+        "permit_issued_date": {
+          "type": "calendar_date",
+          "description": "If the record is a permit that has been issued, the date the permit was issued."
+        },
+        "submit_to_issue_biz": {
+          "type": "number",
+          "description": "The count of business days from submitted_date to permit_issued_date."
+        },
+        "data_as_of": {
+          "type": "calendar_date",
+          "description": "Timestamp when row was last updated in the source system"
+        }
+      },
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "license_id": "PDDL",
+      "source_url": "https://data.sf.gov/d/tyz3-vt28",
+      "terms_url": "https://data.sf.gov/terms-of-use",
+      "metadata_url": "https://data.sf.gov/api/views/tyz3-vt28.json",
+      "rows_updated_at": 1796508681,
+      "raw_sha256": "88cea7ac36175160fd6fd7b9335a2be20c4ed36b334357063dd3762b605b016f"
+    },
+    {
+      "source_id": "5bat-azvb",
+      "rows": 43214,
+      "where": "start_date >= '2025-04-01' AND start_date < '2026-12-07'",
+      "selected_fields": [
+        "primary_key",
+        "permit_type",
+        "department",
+        "station",
+        "review_type",
+        "review_number",
+        "start_date",
+        "finish_date",
+        "start_date_source",
+        "data_as_of"
+      ],
+      "columns": {
+        "primary_key": {
+          "type": "text",
+          "description": "Primary key for plan check row "
+        },
+        "permit_type": {
+          "type": "number",
+          "description": "Type of permit (i.e. Permit Application Form number). Permit types 1 and 2 are new construction, permit type 3 is for complex alterations and repairs, permit types 4 and 7 are sign permits, permit type 5 is grading and shoring, permit type 6 is demolition, and permit type 8 are alterations and repairs that can be reviewed in 1 hour or less. "
+        },
+        "department": {
+          "type": "text",
+          "description": "Reviewing department "
+        },
+        "station": {
+          "type": "text",
+          "description": "Reviewing department station "
+        },
+        "review_type": {
+          "type": "text",
+          "description": "First Review or Recheck (review of plan resubmission) "
+        },
+        "review_number": {
+          "type": "number",
+          "description": "Review round at specified station (1=First review / 2+ = Recheck) "
+        },
+        "start_date": {
+          "type": "calendar_date",
+          "description": "The date the performance target window started for the review. The start date is the filed date for First Reviews and is the arrive date for Rechecks. "
+        },
+        "start_date_source": {
+          "type": "text",
+          "description": "Date field used for start date (FILED_DATE or ARRIVE_DATE) "
+        },
+        "finish_date": {
+          "type": "calendar_date",
+          "description": "Date that the review was finished "
+        },
+        "data_as_of": {
+          "type": "calendar_date",
+          "description": "Timestamp when the record (row) was last updated in the source system "
+        }
+      },
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "license_id": "PDDL",
+      "source_url": "https://data.sf.gov/d/5bat-azvb",
+      "terms_url": "https://data.sf.gov/terms-of-use",
+      "metadata_url": "https://data.sf.gov/api/views/5bat-azvb.json",
+      "rows_updated_at": 1796478724,
+      "raw_sha256": "6dead169e23cd2b648eceef7cbaba51401688bed25050a55ddd022c4a00cb70c"
+    }
+  ],
+  "date_basis": "Source floating timestamps, source local civil date, no UTC conversion",
+  "limits": "Live API pagination is not a transactional historical snapshot"
+}

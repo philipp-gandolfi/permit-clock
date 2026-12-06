@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Permit observation",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "observation": {
+      "enum": [
+        "approval_review",
+        "completeness_review",
+        "filing_to_issuance",
+        "first_review",
+        "other_review",
+        "permit",
+        "preapplication",
+        "revision_review"
+      ]
+    },
+    "permit_type": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "permit_family": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "route": {
+      "enum": [
+        "",
+        "in-house",
+        "otc"
+      ]
+    },
+    "event_basis": {
+      "type": "string",
+      "pattern": "^(?:|[a-z0-9][a-z0-9._-]{0,79})$"
+    },
+    "payment_required": {
+      "enum": [
+        "",
+        "no",
+        "yes"
+      ]
+    },
+    "source_excluded": {
+      "enum": [
+        "",
+        "yes"
+      ]
+    },
+    "event_start_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "event_end_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "submitted_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "complete_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "first_comment_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "resubmitted_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "fee_due_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "paid_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "issued_date": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "source_business_days": {
+      "type": "string",
+      "pattern": "^(?:|-?[0-9]{1,9}(?:\\.[0-9]{1,6})?)$"
+    }
+  },
+  "required": [
+    "record_id",
+    "jurisdiction",
+    "source_id",
+    "observation",
+    "permit_type",
+    "permit_family",
+    "route",
+    "event_basis",
+    "payment_required",
+    "source_excluded",
+    "event_start_date",
+    "event_end_date",
+    "submitted_date",
+    "complete_date",
+    "first_comment_date",
+    "resubmitted_date",
+    "fee_due_date",
+    "paid_date",
+    "issued_date",
+    "source_business_days"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "enum": [
+              "permit",
+              "preapplication"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "submitted_date": {
+            "minLength": 10
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "event_start_date": {
+            "minLength": 10
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observation": {
+            "const": "filing_to_issuance"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "event_end_date": {
+            "minLength": 10
+          }
+        }
+      }
+    }
+  ]
+}

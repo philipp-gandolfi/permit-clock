@@ -1,0 +1,125 @@
+name: permit-clock
+version: 0.1.0
+runtime: Python 3.11-3.13, standard library
+grain: One observed permit or review event per jurisdiction, source_id, record_id
+metadata:
+  as_of: 'Required ISO date in a # as_of preamble line'
+  SYNTHETIC: Required preamble for fabricated fixtures
+fields:
+  record_id:
+    required: true
+    description: Source-scoped pseudonymous observation key, all duplicates excluded
+  jurisdiction:
+    required: true
+    description: Profile namespace
+  source_id:
+    required: true
+    description: Dataset identifier, no joins across sources
+  observation:
+    required: true
+    description: Observed grain, one of the schema enum values
+  permit_type:
+    required: true
+    description: Normalized documented type or unknown
+  permit_family:
+    required: true
+    description: Source group, for example building-permit or reviewing department
+  route:
+    required: false
+    description: otc, in-house, or empty
+  event_basis:
+    required: false
+    description: Source start/end event interpretation, encoded as a token
+  payment_required:
+    required: false
+    description: yes, no, or empty for unknown, never inferred from issuance
+  source_excluded:
+    required: false
+    description: yes for source potential_error, otherwise empty
+  event_start_date:
+    required: false
+    description: Optional ISO civil date for event_start_date
+  event_end_date:
+    required: false
+    description: Optional ISO civil date for event_end_date
+  submitted_date:
+    required: false
+    description: Optional ISO civil date for submitted_date
+  complete_date:
+    required: false
+    description: Optional ISO civil date for complete_date
+  first_comment_date:
+    required: false
+    description: Optional ISO civil date for first_comment_date
+  resubmitted_date:
+    required: false
+    description: Optional ISO civil date for resubmitted_date
+  fee_due_date:
+    required: false
+    description: Optional ISO civil date for fee_due_date
+  paid_date:
+    required: false
+    description: Optional ISO civil date for paid_date
+  issued_date:
+    required: false
+    description: Optional ISO civil date for issued_date
+  source_business_days:
+    required: false
+    description: Nonnegative decimal string supplied by source, empty when unavailable
+sequences:
+- - event_start_date
+  - event_end_date
+- - submitted_date
+  - complete_date
+  - first_comment_date
+  - resubmitted_date
+  - issued_date
+- - submitted_date
+  - fee_due_date
+  - paid_date
+  - issued_date
+cohorts:
+  permits: issued_date month
+  issuance: event_end_date month
+  reviews: event_start_date month
+rules:
+  PC-001:
+    severity: error
+    title: A required value is missing or a value cannot be read
+  PC-002:
+    severity: error
+    title: Dates run backward
+  PC-003:
+    severity: error
+    title: A record key appears more than once
+  PC-004:
+    severity: error
+    title: An event date is after the extraction cutoff
+  PC-005:
+    severity: error
+    title: Payment precedes the fee due event
+  PC-006:
+    severity: warning
+    title: Issued without a payment date where payment is required
+  PC-007:
+    severity: info
+    title: Permit type is unknown
+  PC-008:
+    severity: warning
+    title: The source flags this observation for exclusion
+  PC-009:
+    severity: error
+    title: A published business-day duration is negative
+reserved_rules: PC-100 and above for CL03
+limits:
+- A completeness letter can request more information. It does not establish complete_date.
+- completed_date in tyz3-vt28 records work completion and inspection. It does not
+  establish application completeness.
+- Station reviews have separate rows, multiple stations and rounds can belong to one
+  permit.
+- No inferred joins, no payment intervals inferred from issued_date.
+- city_only subtracts the union of documented applicant and payment intervals, both
+  required.
+- Calendar date subtraction can differ from publisher inclusive or time-of-day calculations.
+- Business-day fields retain their source method. Weekdays with supplied holidays
+  are a separate diagnostic.
